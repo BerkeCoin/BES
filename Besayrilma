@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>İş Akışı</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f5f5f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+    .kutu {
+        background: white;
+        padding: 40px;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 420px;
+        text-align: center;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    h2 {
+        margin-bottom: 20px;
+    }
+    button {
+        width: 100%;
+        padding: 15px;
+        font-size: 16px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+    .primary { background: #007bff; color: white; }
+    .secondary { background: #6c757d; color: white; }
+    .danger { background: #dc3545; color: white; }
+    .success { background: #28a745; color: white; }
+    .geri {
+        background: #e0e0e0;
+        color: black;
+        margin-top: 20px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="kutu" id="ekran"></div>
+
+<script>
+const ekran = document.getElementById("ekran");
+
+function anaEkran() {
+    ekran.innerHTML = `
+        <h2>Hangisini seçiyorsunuz?</h2>
+        <button class="primary" onclick="ferdi()">Ferdi</button>
+        <button class="secondary" onclick="oks()">OKS</button>
+    `;
+}
+
+/* ===== FERDİ ===== */
+
+function ferdi() {
+    ekran.innerHTML = `
+        <h2>Ferdi</h2>
+        <button class="primary" onclick="ferdiAyrilma()">Ayrılma</button>
+        <button class="secondary" onclick="ferdiCayma()">Cayma</button>
+        <button class="geri" onclick="anaEkran()">Geri</button>
+    `;
+}
+
+function ferdiAyrilma() {
+    ekran.innerHTML = `
+        <h2>Ferdi - Ayrılma</h2>
+        <button class="primary" onclick="sonuc('Değerleri Aktar')">30.000 Altı</button>
+        <button class="danger" onclick="sonuc('İknaya Aktar')">30.000 Üstü</button>
+        <button class="geri" onclick="ferdi()">Geri</button>
+    `;
+}
+
+function ferdiCayma() {
+    ekran.innerHTML = `
+        <h2>Ferdi - Cayma</h2>
+        <button class="success" onclick="sonuc('İkna Yap')">1.000 Altı</button>
+        <button class="danger" onclick="sonuc('İknaya Aktar')">1.000 Üstü</button>
+        <button class="geri" onclick="ferdi()">Geri</button>
+    `;
+}
+
+/* ===== OKS ===== */
+
+function oks() {
+    ekran.innerHTML = `
+        <h2>OKS</h2>
+        <button class="primary" onclick="oksAyrilma()">Ayrılma</button>
+        <button class="secondary" onclick="oksCayma()">Cayma</button>
+        <button class="geri" onclick="anaEkran()">Geri</button>
+    `;
+}
+
+function oksAyrilma() {
+    ekran.innerHTML = `
+        <h2>OKS - Ayrılma</h2>
+        <button class="primary" onclick="sonuc('Değerleri Aktar')">30.000 Altı</button>
+        <button class="danger" onclick="sonuc('İknaya Aktar')">30.000 Üstü</button>
+        <button class="geri" onclick="oks()">Geri</button>
+    `;
+}
+
+function oksCayma() {
+    ekran.innerHTML = `
+        <h2>OKS - Cayma</h2>
+        <h2 style="color:#28a745;">İkna Yap</h2>
+        <button class="geri" onclick="oks()">Geri</button>
+    `;
+}
+
+/* ===== SONUÇ ===== */
+
+function sonuc(metin) {
+    ekran.innerHTML = `
+        <h2>Sonuç</h2>
+        <h1>${metin}</h1>
+        <button class="geri" onclick="anaEkran()">Ana Ekrana Dön</button>
+    `;
+}
+
+anaEkran();
+</script>
+
+</body>
+</html>
